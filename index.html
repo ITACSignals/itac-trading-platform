@@ -148,4 +148,20 @@ footer{text-align:center;padding:30px;color:#8994a8;border-top:1px solid #293144
 <p>Trading involves risk. Past performance does not guarantee future results.</p>
 </footer>
 </body>
+  <script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+window.itacSupabase = supabase;
+</script>
 </html>
+
+
