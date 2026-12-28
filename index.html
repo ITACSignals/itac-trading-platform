@@ -188,7 +188,32 @@ const supabase = createClient(
     SUPABASE_KEY
 );
 
-window.itacSupabase = supabase;
+const emailInput = document.getElementById("account-email");
+const passwordInput = document.getElementById("account-password");
+const accountMessage = document.getElementById("account-message");
+
+document.getElementById("signup-btn").addEventListener("click", async () => {
+  const { data, error } = await supabase.auth.signUp({
+    email: emailInput.value.trim(),
+    password: passwordInput.value
+  });
+
+  accountMessage.textContent = error
+    ? error.message
+    : "Account created. Check your email if verification is required.";
+});
+
+document.getElementById("login-btn").addEventListener("click", async () => {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: emailInput.value.trim(),
+    password: passwordInput.value
+  });
+
+  accountMessage.textContent = error
+    ? error.message
+    : "Login successful!";
+});
+    window.itacSupabase = supabase;
 </script>
   </body>
 </html>
