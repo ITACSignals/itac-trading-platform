@@ -205,14 +205,23 @@ const passwordInput = document.getElementById("account-password");
 const accountMessage = document.getElementById("account-message");
 
 document.getElementById("signup-btn").addEventListener("click", async () => {
+  const firstName = document.getElementById("account-firstname").value.trim();
+  const lastName = document.getElementById("account-lastname").value.trim();
+
   const { data, error } = await supabase.auth.signUp({
     email: emailInput.value.trim(),
-    password: passwordInput.value
+    password: passwordInput.value,
+    options: {
+      data: {
+        first_name: firstName,
+        last_name: lastName
+      }
+    }
   });
 
   accountMessage.textContent = error
     ? error.message
-    : "Account created. Check your email if verification is required.";
+    : "Account successfully created. Please log in to open ITAC Signals.";
 });
 
 document.getElementById("login-btn").addEventListener("click", async () => {
