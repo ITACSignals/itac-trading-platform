@@ -234,6 +234,15 @@ document.getElementById("login-btn").addEventListener("click", async () => {
   accountMessage.textContent = error
     ? error.message
     : "Login successful!";
+
+  if (!error) {
+    document.getElementById("platform-section").style.display = "block";
+  }
+});
+
+  accountMessage.textContent = error
+    ? error.message
+    : "Login successful!";
 });
     window.itacSupabase = supabase;
 </script>
